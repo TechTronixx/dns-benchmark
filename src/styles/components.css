@@ -914,6 +914,76 @@
   font-size: 0.92rem;
 }
 
+/* Stat row */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+.stat-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.stat-cell + .stat-cell {
+  border-left: 1px solid var(--border);
+}
+
+.stat-icon {
+  display: inline-flex;
+  color: var(--accent);
+  flex: none;
+}
+
+.stat-icon .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.stat-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.stat-format {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.stat-label {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  max-width: 14ch;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .stat-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-cell + .stat-cell {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-label {
+    text-align: left;
+  }
+}
+
 @media (max-width: 640px) {
   .site-header {
     flex-wrap: wrap;
