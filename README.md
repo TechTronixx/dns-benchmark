@@ -1,69 +1,121 @@
-# DNS Benchmark & Recommendation Tool
+# DNS Benchmark
 
-Benchmark public DNS resolvers from your browser and get a recommendation for the fastest, most reliable DNS for your location.
+[![GitHub stars](https://img.shields.io/github/stars/TechTronixx/dns-benchmark?style=flat&logo=github)](https://github.com/TechTronixx/dns-benchmark/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/TechTronixx/dns-benchmark)](https://github.com/TechTronixx/dns-benchmark/issues)
+[![GitHub last commit](https://img.shields.io/github/last-commit/TechTronixx/dns-benchmark)](https://github.com/TechTronixx/dns-benchmark/commits)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Bun](https://img.shields.io/badge/Bun-1.3%2B-000000?logo=bun&logoColor=white)](https://bun.sh/)
+[![Vite](https://img.shields.io/badge/Vite-8.2-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 
-A static, zero-backend web app. All measurement runs client-side via encrypted DNS-over-HTTPS (DoH) round-trips. No server, no database, no analytics, no cookies, no tracking.
+Find the fastest public DNS resolver for your connection with a private, browser-based benchmark.
 
-## Features
+DNS Benchmark measures encrypted DNS-over-HTTPS (DoH) round trips entirely in your browser, compares 22 public resolvers, and recommends providers for different needs. There is no backend, account, analytics, cookie, or tracking script.
 
-- **Browser-only benchmark** — measures DoH round-trip latency to ~22 public resolvers (warm-up + 8 probes each, ~5 concurrent, ~30s total).
-- **10 recommendation categories** — overall, fastest, gaming, streaming, privacy, security, family, ad-blocking, business, developer.
-- **Minimal-results dashboard** — "Fastest for your location" hero plus horizontal latency bar chart; everything else behind expanders.
-- **Setup guides** — step-by-step for Windows, macOS, Linux, Android with copyable commands and downloadable config scripts.
-- **Education** — plain-language explainers and FAQ on DNS, DoH/DoT, DNSSEC, and common myths.
-- **Share & export** — shareable compressed result links, CSV/JSON export, print stylesheet.
-- **PWA** — installable, offline-capable via workbox precache.
+## Highlights
 
-## Scoring
+- **Location-specific results** — warm-up plus 8 timed probes per resolver, tested in batches of 5.
+- **Practical recommendations** — best overall, fastest, gaming, streaming, privacy, security, family, ad blocking, business, and developer DNS.
+- **Useful result views** — fastest-provider summary, latency chart, detailed rankings, feature comparison, and benchmark history.
+- **Setup help** — step-by-step guides for Windows, macOS, Linux, and Android, including copyable commands and generated configuration downloads.
+- **Share and export** — shareable result links plus CSV, JSON, and print-friendly output.
+- **Installable PWA** — responsive, offline-capable interface with light and dark themes.
+- **Private by design** — preferences and benchmark history remain in browser `localStorage`.
+
+> [!NOTE]
+> Browser benchmarks measure DoH request latency, not raw UDP/TCP DNS latency. Network conditions, browser scheduling, resolver load, and geographic routing can affect results, so rerun the benchmark at different times before changing a network-wide DNS configuration.
+
+## How scoring works
+
+Each tested resolver receives a weighted score:
 
 | Component | Weight |
-| --------- | -----: |
-| Latency (DoH round-trip) | 40% |
-| Reliability / consistency | 25% |
+| --- | ---: |
+| DoH latency | 40% |
+| Reliability and consistency | 25% |
 | Privacy | 15% |
 | Security features | 15% |
 | Global availability | 5% |
 
-Color bands are distribution-derived: `green` if avg ≤ best×1.5, `yellow` if avg ≤ best×3, `red` otherwise, `none` if unreachable/untested.
+Latency colors are relative to the best result in the current run:
 
-## Tech Stack
+- **Green:** average latency is no more than 1.5× the best result.
+- **Yellow:** average latency is no more than 3× the best result.
+- **Red:** average latency is more than 3× the best result.
+- **Untested:** the resolver was unreachable or has no benchmarkable DoH endpoint.
 
-- Vite 8.2 + TypeScript 5.9 (vanilla, no framework)
-- Vitest 4.1 (jsdom) for unit tests
-- vite-plugin-pwa 1.3 + @vite-pwa/assets-generator 1.0
-- Hand-rolled inline SVG charts (no chart library)
-- Deploy: static export on Vercel
+The benchmark is a decision aid rather than a guarantee. Review each provider's privacy policy and filtering behavior before adopting it.
 
 ## Development
 
-Package manager: **Bun** (v1.3.14+).
+### Prerequisites
+
+- [Bun](https://bun.sh/) 1.3.14 or newer
+
+### Run locally
 
 ```bash
+git clone https://github.com/TechTronixx/dns-benchmark.git
+cd dns-benchmark
 bun install
-bun run dev        # dev server
-bun run test       # vitest run
-bun run build      # tsc -b && vite build
-bun run preview    # preview production build
-bun run icons      # regenerate PWA icons from public/favicon.svg
+bun run dev
 ```
 
-## Project Layout
+Vite prints the local development URL in the terminal.
 
-```
+### Available commands
+
+| Command | Purpose |
+| --- | --- |
+| `bun run dev` | Start the Vite development server |
+| `bun run test` | Run the Vitest test suite once |
+| `bun run test:watch` | Run tests in watch mode |
+| `bun run typecheck` | Check the TypeScript project |
+| `bun run build` | Type-check and create the production build in `dist/` |
+| `bun run preview` | Preview the production build locally |
+| `bun run icons` | Regenerate PWA icons from `public/favicon.svg` |
+
+## Project structure
+
+```text
 src/
-  engine/        pure logic: types, probe, baseline, scoring, recommendations
-  data/          static datasets: providers, setup guides, education
-  state/         pub/sub store, runner, share, export
-  utils/         format, platform, compression, download
-  ui/            router, views, DOM components
-  styles/        tokens, base, components, print
-tests/           vitest unit tests
+  data/          Provider metadata, setup guides, and educational content
+  engine/        Probing, baseline measurement, scoring, and recommendations
+  state/         Application state and benchmark orchestration
+  styles/        Design tokens, base styles, components, and print styles
+  ui/            Router, views, and DOM components
+  utils/         Formatting, platform detection, and downloads
+tests/           Vitest unit tests
+public/          Fonts, favicon, and PWA icons
 ```
+
+## Technology
+
+- [Vite](https://vite.dev/) 8.2
+- TypeScript 5.9 in strict mode
+- [Vitest](https://vitest.dev/) 4.1 with jsdom
+- [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) 1.3
+- Vanilla DOM and inline SVG components—no frontend framework or chart dependency
+- Static production output suitable for Vercel or any static host
 
 ## Privacy
 
-No personal information is collected, no IP addresses are stored, and no analytics or tracking scripts run. Preferences (theme, excluded providers) and benchmark history are kept only in the browser's `localStorage`. Benchmarking happens entirely in your browser.
+DNS Benchmark does not send benchmark results to an application server. It does not store IP addresses or include analytics and tracking scripts. Theme preference, excluded providers, and benchmark history are stored locally in your browser.
+
+During a benchmark, the browser sends cache-busting requests directly to the selected providers' public DoH endpoints. Those providers can observe requests according to their own policies. Consult a provider's privacy policy before using its service.
+
+## Contributing
+
+Bug reports and focused pull requests are welcome. Before submitting a change, run:
+
+```bash
+bun run test
+bun run typecheck
+bun run build
+```
+
+Keep provider metadata evidence-based and include an authoritative source when changing privacy, security, filtering, or availability claims.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Licensed under the [MIT License](LICENSE).
