@@ -83,22 +83,6 @@ code {
   white-space: nowrap;
 }
 
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 100;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-  padding: 0.6rem 1rem;
-  border-radius: 0 0 var(--radius-sm) 0;
-}
-
-.skip-link:focus {
-  left: 0;
-}
-
 .site-header {
   position: sticky;
   top: 12px;
