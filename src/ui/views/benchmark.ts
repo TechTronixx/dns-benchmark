@@ -36,7 +36,7 @@ function providerStrip(): HTMLElement {
       ? [...state.ranked]
           .sort((a, b) => (a.result.avgLatencyMs ?? Infinity) - (b.result.avgLatencyMs ?? Infinity))
           .map((r) => r.provider)
-      : PROVIDERS;
+      : PROVIDERS.filter((p) => !state.excluded.includes(p.id));
   const list = el('ul', { class: 'provider-strip', 'aria-label': 'Providers in this benchmark' });
   for (const p of order) {
     const ms = latencies.get(p.id) ?? null;
