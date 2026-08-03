@@ -271,17 +271,6 @@ code {
   gap: 1rem;
 }
 
-.controls-run {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-
 .run-bar {
   display: flex;
   align-items: center;

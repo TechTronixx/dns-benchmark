@@ -1,0 +1,31 @@
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .site-header,
+  .site-footer,
+  .theme-toggle,
+  .btn,
+  .expander-toggle,
+  .popover {
+    display: none !important;
+  }
+
+  .expander-body {
+    display: block !important;
+  }
+
+  #app {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .expander,
+  .hero-card,
+  .rec-card {
+    border-color: #999;
+    box-shadow: none;
+  }
+}

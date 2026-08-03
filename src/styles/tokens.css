@@ -1,0 +1,104 @@
+:root {
+  /* Typography */
+  --font-sans: 'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed-fast: 120ms;
+  --speed-med: 200ms;
+
+  /* Shape */
+  --radius-sm: 0px;
+  --radius: 0px;
+  --radius-lg: 0px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+  /* Focus */
+  --ring: 0 0 0 2px rgba(0, 225, 135, 0.35);
+}
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #09090b;
+  --bg-alt: #0d0d10;
+  --surface: #131316;
+  --surface-2: #1a1a1f;
+  --surface-3: #222228;
+  --border: #232329;
+  --border-strong: #34343c;
+
+  /* Text */
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --text-faint: #6b6b74;
+
+  /* Brand / signal accent */
+  --accent: #00e187;
+  --accent-strong: #00ff9c;
+  --accent-dim: rgba(0, 225, 135, 0.14);
+  --on-accent: #06130d;
+
+  /* Status bands */
+  --green: #00e187;
+  --green-bg: rgba(0, 225, 135, 0.12);
+  --yellow: #ffc531;
+  --yellow-bg: rgba(255, 197, 49, 0.12);
+  --red: #ff6b6b;
+  --red-bg: rgba(255, 107, 107, 0.12);
+  --muted: #8b8b95;
+  --muted-bg: #232329;
+
+  /* Code / data */
+  --code-bg: #101014;
+  --code-border: #232329;
+
+  --theme-color: #09090b;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f6f7f8;
+  --bg-alt: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef0f2;
+  --surface-3: #e4e7ea;
+  --border: #dcdde2;
+  --border-strong: #c3c6cd;
+
+  --text: #101114;
+  --text-muted: #565b66;
+  --text-faint: #8a8f99;
+
+  --accent: #00985d;
+  --accent-strong: #007a4b;
+  --accent-dim: rgba(0, 152, 93, 0.1);
+  --on-accent: #ffffff;
+
+  --green: #00985d;
+  --green-bg: rgba(0, 152, 93, 0.1);
+  --yellow: #b7791f;
+  --yellow-bg: rgba(183, 121, 31, 0.12);
+  --red: #cf3b3b;
+  --red-bg: rgba(207, 59, 59, 0.1);
+  --muted: #8a8f99;
+  --muted-bg: #eef0f2;
+
+  --code-bg: #f1f2f4;
+  --code-border: #dcdde2;
+
+  --shadow-sm: 0 1px 2px rgba(16, 17, 20, 0.08);
+  --shadow: 0 2px 10px rgba(16, 17, 20, 0.1);
+  --shadow-lg: 0 16px 48px rgba(16, 17, 20, 0.18);
+
+  --ring: 0 0 0 2px rgba(0, 152, 93, 0.3);
+  --theme-color: #f6f7f8;
+}
