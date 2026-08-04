@@ -49,6 +49,10 @@ Latency colors are relative to the best result in the current run:
 
 The benchmark is a decision aid rather than a guarantee. Review each provider's privacy policy and filtering behavior before adopting it.
 
+## Setup Guide 
+<img width="971" height="1137" alt="image" src="https://github.com/user-attachments/assets/e6401f67-de84-4d0f-821c-d4254b8f2c51" />
+
+
 ## Development
 
 ### Prerequisites
