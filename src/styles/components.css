@@ -1061,6 +1061,20 @@
   .hero-latency {
     font-size: 2rem;
   }
+
+  .footer-inner {
+    gap: 1.25rem;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
 }
 
 /* Tooltips */
