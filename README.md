@@ -12,6 +12,9 @@ Find the fastest public DNS resolver for your connection with a private, browser
 
 DNS Benchmark measures encrypted DNS-over-HTTPS (DoH) round trips entirely in your browser, compares 22 public resolvers, and recommends providers for different needs. There is no backend, account, analytics, cookie, or tracking script.
 
+<img width="1542" height="3730" alt="ss" src="https://github.com/user-attachments/assets/7e4ae25b-7380-4eec-9b8e-7618ff5b8d74" />
+
+
 ## Highlights
 
 - **Location-specific results** — warm-up plus 8 timed probes per resolver, tested in batches of 5.
