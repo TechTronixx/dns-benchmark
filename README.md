@@ -65,7 +65,7 @@ Open **Setup guides**. Your OS is detected automatically, and you can switch bet
 Open **Learn** for plain-language explanations of what DNS is, why speed and privacy matter, and how to choose a provider. Use the starter buttons ("I want faster internet", "I want more privacy", "I'm just curious") to jump to the relevant section, and read the FAQ at the bottom.
 
 > [!TIP]
-> Results and preferences are kept only in your browser's `localStorage`. Reopen the site anytime to see your last benchmark on the Results page, and switch between light and dark themes from the header toggle.
+> Results and preferences are kept only in your browser's `localStorage`. Reopen the site anytime to see your last benchmark on the Results page.
 
 ## Features
 
