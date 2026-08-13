@@ -50,7 +50,7 @@ The **Results** page gives you several ways to interpret the run:
 - **Latency over time** — per-probe latency for the top 5 resolvers so you can spot jitter and consistency.
 - **Full ranking** — every resolver ranked with average latency, reliability, score, and band; click a provider name for a detail popover (DoH/DoT support, logging policy, DNSSEC, notes, and more).
 - **Feature comparison** — a side-by-side grid of DoH, DoT, DNSSEC, malware/ad blocking, family filtering, IPv6, anycast, logging, and country across all tested resolvers.
-- **Copy results** — copy a CSV summary to your clipboard to paste into a spreadsheet or document.
+- **Copy results** — copy a clean, formatted text summary of your results — run info, ranking table, and recommendations — to share or paste anywhere.
 
 ### 3. Set up a resolver on your device
 
@@ -74,7 +74,7 @@ Open **Learn** for plain-language explanations of what DNS is, why speed and pri
 - **Practical recommendations** — best overall, fastest, gaming, streaming, privacy, security, family, ad blocking, business, and developer DNS, each with the reasoning, strengths, and drawbacks behind the pick.
 - **Useful result views** — a fastest-provider summary card, latency bar chart, per-probe latency-over-time chart, detailed ranking table with provider detail popovers, and a feature comparison grid.
 - **Setup help** — step-by-step guides for Windows, macOS, Linux, and Android, including copyable commands and generated configuration downloads.
-- **Copy and print** — copy a CSV summary of your results to the clipboard and use the print-friendly layout for a clean PDF or hard copy.
+- **Copy and print** — copy a clean, formatted summary of your results to the clipboard and use the print-friendly layout for a clean PDF or hard copy.
 - **Installable PWA** — responsive, offline-capable interface with light and dark themes, installable from your browser's menu.
 - **Private by design** — preferences and benchmark history remain in browser `localStorage`; no backend, account, analytics, cookie, or tracking script.
 

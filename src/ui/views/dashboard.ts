@@ -11,7 +11,7 @@ import { formatMs, formatReliability, formatScore } from '../../utils/format';
 import { copyText } from '../../utils/download';
 import { icon } from '../components/icon';
 import { tooltip } from '../components/tooltip';
-import type { RankedResult, Recommendation } from '../../engine/types';
+import type { BenchmarkRun, RankedResult, Recommendation } from '../../engine/types';
 
 function fastestCard(ranked: RankedResult[]): HTMLElement | null {
   const best = [...ranked]
@@ -63,19 +63,62 @@ function recommendationCards(recs: Recommendation[]): HTMLElement {
   return grid;
 }
 
-function resultsSummary(ranked: RankedResult[]): string {
-  const header = 'Provider,Avg latency,Reliability,Score,Band';
-  const rows = ranked.map((r) => {
-    const name = r.provider.name.replace(/,/g, '');
-    return [name, formatMs(r.result.avgLatencyMs), formatReliability(r.result.reliability), formatScore(r.overallScore), r.band].join(',');
+function resultsSummary(ranked: RankedResult[], run: BenchmarkRun, recommendations: Recommendation[] | null): string {
+  const lines: string[] = [];
+  lines.push('DNS Benchmark — Results');
+  lines.push('=======================');
+  lines.push('');
+  lines.push(`Completed in ${formatMs(run.durationMs)} · your current DNS ≈ ${formatMs(run.currentDnsLatencyMs)}`);
+  lines.push('');
+
+  const fastest = [...ranked]
+    .filter((r) => !r.result.staticOnly && r.result.reachable && r.result.avgLatencyMs !== null)
+    .sort((a, b) => (a.result.avgLatencyMs ?? Infinity) - (b.result.avgLatencyMs ?? Infinity))[0];
+  if (fastest) {
+    lines.push(`Fastest for your location: ${fastest.provider.name} — ${formatMs(fastest.result.avgLatencyMs)}`);
+    lines.push('');
+  }
+
+  lines.push('Ranking');
+  lines.push('-------');
+  const rows = ranked.map((r) => ({
+    name: r.provider.name,
+    latency: formatMs(r.result.avgLatencyMs),
+    reliability: formatReliability(r.result.reliability),
+    score: formatScore(r.overallScore),
+    band: r.band
+  }));
+  const nameW = Math.max(8, ...rows.map((r) => r.name.length)) + 2;
+  const latW = Math.max(7, ...rows.map((r) => r.latency.length)) + 2;
+  const relW = Math.max(11, ...rows.map((r) => r.reliability.length)) + 2;
+  const headerRow = `#  ${'Provider'.padEnd(nameW)}${'Latency'.padEnd(latW)}${'Reliability'.padEnd(relW)}Score  Band`;
+  lines.push(headerRow);
+  lines.push('-'.repeat(headerRow.length));
+  rows.forEach((r, i) => {
+    lines.push(
+      `${String(i + 1).padStart(2)}  ${r.name.padEnd(nameW)}${r.latency.padEnd(latW)}${r.reliability.padEnd(relW)}${r.score.padStart(5)}  ${r.band}`
+    );
   });
-  return [header, ...rows].join('\n');
+  lines.push('');
+
+  if (recommendations && recommendations.length > 0) {
+    lines.push('Recommendations');
+    lines.push('--------------');
+    const titleW = Math.max(...recommendations.map((r) => r.title.length)) + 2;
+    for (const rec of recommendations) {
+      lines.push(`${rec.title.padEnd(titleW)}: ${rec.providerName} — ${rec.why}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('Generated with DNS Benchmark — https://github.com/TechTronixx/dns-benchmark');
+  return lines.join('\n');
 }
 
-function copyPanel(ranked: RankedResult[]): HTMLElement {
+function copyPanel(ranked: RankedResult[], run: BenchmarkRun, recommendations: Recommendation[] | null): HTMLElement {
   const copyLabel = el('span', {}, ['Copy results']);
   const out = el('div', { class: 'copy-panel' }, [
-    el('p', {}, ['Copy a summary of your results to paste anywhere.']),
+    el('p', {}, ['Copy a clean, formatted summary of your results to share or paste anywhere.']),
     el('div', { class: 'btn-row' }, [
       el(
         'button',
@@ -85,7 +128,7 @@ function copyPanel(ranked: RankedResult[]): HTMLElement {
     ])
   ]);
   out.querySelector('button[data-copy="results"]')!.addEventListener('click', async () => {
-    const ok = await copyText(resultsSummary(ranked));
+    const ok = await copyText(resultsSummary(ranked, run, recommendations));
     copyLabel.textContent = ok ? 'Copied' : 'Failed';
     setTimeout(() => (copyLabel.textContent = 'Copy results'), 1500);
   });
@@ -167,7 +210,7 @@ export function dashboardView(): HTMLElement {
     expander('Feature comparison', () => featureCompare(ranked))
   );
 
-  root.appendChild(expander('Copy results', () => copyPanel(ranked)));
+  root.appendChild(expander('Copy results', () => copyPanel(ranked, run, recommendations)));
 
   return root;
 }
