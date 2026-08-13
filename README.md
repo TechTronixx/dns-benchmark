@@ -10,7 +10,7 @@
 
 Find the fastest public DNS resolver for your connection with a private, browser-based benchmark.
 
-DNS Benchmark measures encrypted DNS-over-HTTPS (DoH) round trips entirely in your browser, compares 22 public resolvers, and recommends providers for different needs. There is no backend, account, analytics, cookie, or tracking script.
+DNS Benchmark measures encrypted DNS-over-HTTPS (DoH) round trips entirely in your browser, compares 21 public resolvers, and recommends providers for different needs. There is no backend, account, analytics, cookie, or tracking script.
 
 <img width="1542" height="3730" alt="ss" src="https://github.com/user-attachments/assets/7e4ae25b-7380-4eec-9b8e-7618ff5b8d74" />
 
@@ -21,12 +21,62 @@ DNS Benchmark measures encrypted DNS-over-HTTPS (DoH) round trips entirely in yo
 - **Practical recommendations** — best overall, fastest, gaming, streaming, privacy, security, family, ad blocking, business, and developer DNS.
 - **Useful result views** — fastest-provider summary, latency chart, detailed rankings, feature comparison, and benchmark history.
 - **Setup help** — step-by-step guides for Windows, macOS, Linux, and Android, including copyable commands and generated configuration downloads.
-- **Share and export** — shareable result links plus CSV, JSON, and print-friendly output.
+- **Copy and print** — copy a CSV summary of your results and a print-friendly view of the page.
 - **Installable PWA** — responsive, offline-capable interface with light and dark themes.
 - **Private by design** — preferences and benchmark history remain in browser `localStorage`.
 
 > [!NOTE]
 > Browser benchmarks measure DoH request latency, not raw UDP/TCP DNS latency. Network conditions, browser scheduling, resolver load, and geographic routing can affect results, so rerun the benchmark at different times before changing a network-wide DNS configuration.
+
+## How to use
+
+The site is a single-page app with four sections in the top navigation: **Benchmark**, **Results**, **Setup guides**, and **Learn**.
+
+### 1. Run a benchmark
+
+1. Open the **Benchmark** page.
+2. (Optional) Expand **Choose providers** and untick any resolvers you want to skip. Your selection is saved in your browser and reused on later runs.
+3. Click **Run benchmark**. Each resolver is warmed up once, then probed 8 times with up to 5 probes running in parallel and a 4-second timeout. Providers without a DoH endpoint are marked **static** and shown for reference only.
+4. When the run finishes (about 30 seconds), you're taken to the **Results** page.
+
+### 2. Read your results
+
+The **Results** page gives you several ways to interpret the run:
+
+- **Fastest card** — the lowest-latency resolver for your location; click it for a detail popover.
+- **Run info** — how long the benchmark took and an estimate of your current DNS latency for comparison.
+- **Latency chart** — average latency for every tested resolver, colored by band (see scoring below).
+- **Recommendations** — a provider for each use case: best overall, fastest, gaming, streaming, privacy, security, family, ad blocking, business, and developer, each with strengths and drawbacks.
+- **Latency over time** — per-probe latency for the top 5 resolvers so you can spot jitter and consistency.
+- **Full ranking** — every resolver ranked with average latency, reliability, score, and band; click a provider name for a detail popover (DoH/DoT support, logging policy, DNSSEC, notes, and more).
+- **Feature comparison** — a side-by-side grid of DoH, DoT, DNSSEC, malware/ad blocking, family filtering, IPv6, anycast, logging, and country across all tested resolvers.
+- **Copy results** — copy a CSV summary to your clipboard to paste into a spreadsheet or document.
+
+### 3. Set up a resolver on your device
+
+Open **Setup guides**. Your OS is detected automatically, and you can switch between **Windows**, **macOS**, **Linux**, and **Android** tabs. Each guide provides:
+
+- Step-by-step instructions with copyable commands.
+- A downloadable configuration: a `resolv.conf` for Linux, a PowerShell script for Windows, a shell script for macOS, or a settings note for Android.
+- A **Switch provider** button to rerun the benchmark and pick a different resolver.
+
+### 4. Learn about DNS
+
+Open **Learn** for plain-language explanations of what DNS is, why speed and privacy matter, and how to choose a provider. Use the starter buttons ("I want faster internet", "I want more privacy", "I'm just curious") to jump to the relevant section, and read the FAQ at the bottom.
+
+> [!TIP]
+> Results and preferences are kept only in your browser's `localStorage`. Reopen the site anytime to see your last benchmark on the Results page, and switch between light and dark themes from the header toggle.
+
+## Features
+
+- **Location-specific results** — warm-up plus 8 timed probes per resolver, tested in concurrent batches of 5. Runs measure encrypted DoH round-trips from your browser, so results reflect your network and geographic location rather than a fixed server.
+- **21 public resolvers** — compares Cloudflare, Google, Quad9, AdGuard, NextDNS, and more, with a side-by-side comparison of DoH/DoT support, DNSSEC, malware/ad blocking, family filtering, IPv6, anycast, logging policy, and jurisdiction.
+- **Practical recommendations** — best overall, fastest, gaming, streaming, privacy, security, family, ad blocking, business, and developer DNS, each with the reasoning, strengths, and drawbacks behind the pick.
+- **Useful result views** — a fastest-provider summary card, latency bar chart, per-probe latency-over-time chart, detailed ranking table with provider detail popovers, and a feature comparison grid.
+- **Setup help** — step-by-step guides for Windows, macOS, Linux, and Android, including copyable commands and generated configuration downloads.
+- **Copy and print** — copy a CSV summary of your results to the clipboard and use the print-friendly layout for a clean PDF or hard copy.
+- **Installable PWA** — responsive, offline-capable interface with light and dark themes, installable from your browser's menu.
+- **Private by design** — preferences and benchmark history remain in browser `localStorage`; no backend, account, analytics, cookie, or tracking script.
 
 ## How scoring works
 
