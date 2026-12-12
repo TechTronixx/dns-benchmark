@@ -12,7 +12,16 @@ Find the fastest public DNS resolver for your connection with a private, browser
 
 DNS Benchmark measures encrypted DNS-over-HTTPS (DoH) round trips entirely in your browser, compares 21 public resolvers, and recommends providers for different needs. There is no backend, account, analytics, cookie, or tracking script.
 
-<img width="1542" height="3730" alt="ss" src="https://github.com/user-attachments/assets/7e4ae25b-7380-4eec-9b8e-7618ff5b8d74" />
+[![DNS Benchmark start screen](.github/screenshots/benchmark.webp)](https://dns-benchmark.vercel.app/)
+
+**[Try it live →](https://dns-benchmark.vercel.app/)**
+
+<details>
+<summary>Results page (full screenshot)</summary>
+
+![Benchmark results with latency chart and recommendations](.github/screenshots/results.webp)
+
+</details>
 
 
 ## Highlights
@@ -99,8 +108,9 @@ Latency colors are relative to the best result in the current run:
 
 The benchmark is a decision aid rather than a guarantee. Review each provider's privacy policy and filtering behavior before adopting it.
 
-## Setup Guide 
-<img width="971" height="1137" alt="image" src="https://github.com/user-attachments/assets/e6401f67-de84-4d0f-821c-d4254b8f2c51" />
+## Setup Guide
+
+![Setup guides with per-OS instructions and downloadable configs](.github/screenshots/setup.webp)
 
 
 ## Development
